@@ -1,6 +1,6 @@
 # Pretty Sus — click with confidence
 
-**Live:** https://prettysus.com
+**Live:** https://prettysus.com · **Source:** https://github.com/Pizzasliced/pretty-sus
 
 A free, privacy-first toolkit that tells anyone, in plain English, whether a link, sender, password, file or IP address is safe. Built and deployed on a serverless AWS stack by **Rakesh Kommanagunta**.
 
