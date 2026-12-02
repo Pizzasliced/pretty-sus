@@ -1,0 +1,17 @@
+# Allow-list: only the files listed below are published.
+/*
+!/.gitignore
+!/README.md
+!/site/
+!/lambda/
+!/deploy/
+!/docs/
+
+# Never publish account-specific settings or generated AWS configs
+/deploy/settings.env
+/deploy/distribution*.json
+/deploy/bucket-policy.json
+/lambda/__pycache__/
+
+# OS / editor clutter
+.DS_Store

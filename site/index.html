@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pretty Sus · Click with confidence</title>
+  <meta name="description" content="Free safety tools for everyone. Paste any link or email address and find out in seconds who's behind it and whether it's safe. Plus password, file, email, IP, threat and speed checks.">
+  <meta name="author" content="Rakesh Kommanagunta">
+  <meta property="og:title" content="Pretty Sus · Is that link sus or legit?">
+  <meta property="og:url" content="https://prettysus.com/">
+  <link rel="canonical" href="https://prettysus.com/">
+  <meta property="og:description" content="Paste any link or email address. In seconds you'll know who's behind it and whether it's safe. Free, no sign-up.">
+  <meta name="theme-color" content="#e9e2d3">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f6f1e6' stroke='%231b1f3a' stroke-width='2.5'/%3E%3Ccircle cx='14' cy='14' r='6' fill='none' stroke='%232c3f9e' stroke-width='2.5'/%3E%3Cpath d='m18.5 18.5 5 5' stroke='%232c3f9e' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Yellowtail&family=Bebas+Neue&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="paper" aria-hidden="true"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="top">
+    <a class="logo" href="#top">Pretty <em>Sus</em><small>FREE SAFETY TOOLS FOR EVERYONE</small></a>
+    <div class="speed-chip" title="Live speed test, refreshes every 2 minutes" aria-label="Your internet speed, live">
+      <span class="live" id="chipLive"></span>
+      <span class="sc-main"><b id="chipDown">—</b><small>Mbps ↓</small></span>
+      <span class="sc-spark" id="chipSpark" aria-hidden="true"></span>
+      <span class="sc-sub" id="chipSub">testing…</span>
+    </div>
+    <a class="maker" href="#credit" aria-label="Made by Rakesh Kommanagunta">
+      <span class="maker-text">by Rakesh Kommanagunta</span>
+      <span class="badge" style="--s:.2" aria-hidden="true"><span>
+        <span class="wing"><i></i>FOR EVERYONE<i></i></span>
+        <span class="script">Rakesh<span class="name2">Kommanagunta</span></span>
+        <span class="word">PRETTY SUS</span><span class="orn">❦</span>
+      </span></span>
+    </a>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO: LINK SCANNER ============ -->
+    <section class="hero">
+      <div class="kicker">LINK SCANNER · FREE · NO SIGN-UP</div>
+      <h1>Click with <em>confidence.</em></h1>
+      <p class="sub">Paste any link or email address. In seconds you'll know who's behind it and whether it's safe.</p>
+      <form class="scan" id="linkForm" autocomplete="off">
+        <svg class="scan-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <input id="linkUrl" type="text" inputmode="url" placeholder="Paste a link or email address…" aria-label="Link or email address to scan" spellcheck="false">
+        <button class="paste" type="button" id="pasteBtn" aria-label="Paste from clipboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></svg>Paste</button>
+        <button class="btn" type="submit" id="linkBtn">Scan link <span aria-hidden="true">→</span></button>
+      </form>
+      <div class="scan-hint" id="scanHint">Copied a link? Press <kbd>⌘</kbd> <kbd>V</kbd> or tap <b>Paste</b>, then Scan.</div>
+    </section>
+
+    <section class="landing-row" aria-label="Tools and your connection">
+      <div class="shelf">
+        <div class="giant" aria-hidden="true">Look closer</div>
+        <div class="ledge" aria-hidden="true"></div>
+        <div class="books" role="list">
+          <button class="book b-email" data-tool="email" role="listitem"><span class="t">Email<br>Check</span><span class="s">Can scammers fake this sender?</span>
+            <svg viewBox="0 0 70 56" aria-hidden="true"><rect x="4" y="8" width="62" height="42" rx="3"/><path d="M4 12 35 34 66 12"/><circle cx="54" cy="8" r="7" class="dot-fill"/></svg></button>
+          <button class="book b-ip" data-tool="ip" role="listitem"><span class="t">IP<br>Lookup</span><span class="s">Who and where is this address?</span>
+            <svg viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" cy="35" r="28"/><ellipse cx="35" cy="35" rx="12" ry="28"/><path d="M7 35h56M12 20h46M12 50h46"/></svg></button>
+          <button class="book b-password" data-tool="password" role="listitem"><span class="t">Password<br>Check</span><span class="s">Has it leaked? How strong is it?</span>
+            <svg viewBox="0 0 70 70" aria-hidden="true"><circle cx="22" cy="44" r="12"/><path d="M31 36 60 8M52 16l6 6M45 23l5 5"/></svg></button>
+          <button class="book b-file" data-tool="file" role="listitem"><span class="t">File<br>Check</span><span class="s">Is this download a virus?</span>
+            <svg viewBox="0 0 64 70" aria-hidden="true"><path d="M12 40c0-12 9-22 20-22s20 10 20 22M18 44c0-9 6-16 14-16s14 7 14 16v6M26 50V42c0-4 3-7 6-7s6 3 6 7v12M32 42v18M8 30C12 16 22 8 32 8s20 8 24 22"/></svg></button>
+          <button class="book b-threats" data-tool="threats" role="listitem"><span class="t">Threat<br>Feed</span><span class="s" id="threatSpine">What hackers are using today</span>
+            <svg viewBox="0 0 70 64" aria-hidden="true"><path d="M35 6 64 58H6Z"/><path d="M35 26v14M35 48v1"/></svg></button>
+          <button class="book b-speed" data-tool="speed" role="listitem"><span class="t">Speed<br>Test</span><span class="s" id="speedSpine">Live every 2 min</span>
+            <svg viewBox="0 0 70 60" aria-hidden="true"><path d="M4 40c8-14 14-14 22 0s14 14 22 0 14-14 18-6"/><path d="M38 6 28 28h12L30 50" class="bolt"/></svg></button>
+        </div>
+      </div>
+      <aside class="conn-card" aria-live="polite">
+        <div class="k"><span class="live on"></span>YOUR CONNECTION · LIVE</div>
+        <div class="conn-flag" id="heroFlag" aria-hidden="true">🌐</div>
+        <div class="conn-place" id="heroPlace">Finding you…</div>
+        <div class="conn-ip mono" id="heroIp">—</div>
+        <div class="rows">
+          <div class="row"><span class="k2">Provider</span><span class="v2" id="heroIsp">—</span></div>
+          <div class="row"><span class="k2">Network</span><span class="v2" id="heroAsn">—</span></div>
+        </div>
+        <div id="heroVpn" class="verdict-line"><span class="d wait"></span><span>Checking for a VPN…</span></div>
+        <p class="conn-note">This is what every website you visit can see about you.</p>
+      </aside>
+    </section>
+
+    <!-- ============ RESULTS ============ -->
+    <section class="results" aria-live="polite">
+      <div class="card verdict-card">
+        <div class="k" id="verdictLabel">VERDICT</div>
+        <div class="verdict">
+          <div class="ring-wrap" id="scoreRing"></div>
+          <div>
+            <div class="vt" id="verdictTitle">Your answer appears here.</div>
+            <div class="note" id="verdictNote">Paste a link above and we'll run every check at once, in plain English.</div>
+          </div>
+        </div>
+        <div class="basis" id="scoreBasis"></div>
+      </div>
+
+      <div class="card checks-card">
+        <div class="k">THE CHECKS <span class="k-hint">tap a row for details</span></div>
+        <ul class="checks" id="checks"></ul>
+      </div>
+
+      <div class="card speed-card" id="speedCard">
+        <div class="k"><span class="live" id="speedLive"></span>YOUR SPEED · LIVE</div>
+        <div class="big" id="spDownBig">—<small> Mbps</small></div>
+        <div class="spark" id="speedSpark" aria-label="Download speed over recent tests"></div>
+        <div class="speed-mini"><span><b id="spUp">—</b> Mbps ↑</span><span><b id="spPing">—</b> ms ping</span><span><b id="spJitter">—</b> ms jitter</span></div>
+        <div class="auto">
+          <label class="switch"><input type="checkbox" id="speedAuto" checked><span class="slider"></span><span class="switch-label">Refresh every 2 min</span></label>
+          <span class="cd" id="speedNext"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TOOL PANELS (opened from the shelf) ============ -->
+    <section class="shelf-section" id="tools">
+
+      <!-- Tool panels: one opens at a time, right here -->
+      <div class="panel" id="tool-email" data-panel="email" hidden>
+        <div class="panel-head"><h3>Email Check</h3><button class="close" type="button" aria-label="Close Email Check">×</button></div>
+        <p class="panel-intro">Got a suspicious email? Type the sender's address or the part after the <b>@</b>. We'll show whether scammers could fake emails from it.</p>
+        <form class="mini" id="emailForm"><input id="emailDomain" type="text" placeholder="e.g. paypal.com or someone@company.com" aria-label="Domain or email address" spellcheck="false"><button class="btn" type="submit">Check</button></form>
+        <div id="emailResults" class="panel-out"></div>
+      </div>
+
+      <div class="panel" id="tool-ip" data-panel="ip" hidden>
+        <div class="panel-head"><h3>IP Lookup</h3><button class="close" type="button" aria-label="Close IP Lookup">×</button></div>
+        <div class="split">
+          <div>
+            <div class="k">YOUR CONNECTION</div>
+            <div class="mid mono" id="myIp">—</div>
+            <div id="myIpDetails">Looking up your connection…</div>
+          </div>
+          <div>
+            <div class="k">LOOK UP ANY IP ADDRESS</div>
+            <form class="mini" id="ipForm"><input id="ipInput" type="text" placeholder="e.g. 8.8.8.8" aria-label="IP address" spellcheck="false"><button class="btn" type="submit">Look up</button></form>
+            <div id="ipResults" class="panel-out"><p class="note">Saw a strange login in your account history? Paste its IP to see where it came from and whether it's been reported for attacks.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="tool-password" data-panel="password" hidden>
+        <div class="panel-head"><h3>Password Check</h3><button class="close" type="button" aria-label="Close Password Check">×</button></div>
+        <div class="split">
+          <div>
+            <div class="mini pw-field"><input id="pwInput" type="password" placeholder="Type a password to test" autocomplete="off" aria-label="Password to test" spellcheck="false"><button class="btn ghost" type="button" id="pwToggle">Show</button></div>
+            <div class="meter" id="pwMeter"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="pw-row"><span id="pwLabel" class="muted">Start typing…</span><span id="pwCrack" class="small muted"></span></div>
+            <ul class="flags" id="pwTips"></ul>
+          </div>
+          <div>
+            <div class="k">HAS IT LEAKED?</div>
+            <div id="pwBreach" class="panel-out"><p class="note">We compare it against 900 million+ passwords from real data breaches.</p></div>
+            <p class="note"><b>How it stays private:</b> your device scrambles the password into a fingerprint and sends only its first 5 characters. The matching happens here, so your password never leaves this page.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="tool-file" data-panel="file" hidden>
+        <div class="panel-head"><h3>File Check</h3><button class="close" type="button" aria-label="Close File Check">×</button></div>
+        <div class="split">
+          <div>
+            <label class="drop" id="dropZone">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+              <span><b>Drop a file here</b> or tap to choose</span>
+              <span class="small muted">The file stays on your device. Only its fingerprint is checked.</span>
+              <input type="file" id="fileInput" hidden>
+            </label>
+            <form class="mini" id="hashForm"><input id="hashInput" class="mono" type="text" placeholder="…or paste an MD5 / SHA-1 / SHA-256" aria-label="File fingerprint (hash)" spellcheck="false"><button class="btn" type="submit">Check</button></form>
+          </div>
+          <div id="hashResults" class="panel-out"><p class="note">A fingerprint (hash) is unique to each file. If this exact file has been seen before, VirusTotal knows whether ~70 antivirus engines flagged it.</p></div>
+        </div>
+      </div>
+
+      <div class="panel" id="tool-threats" data-panel="threats" hidden>
+        <div class="panel-head"><h3>Threat Feed</h3><button class="close" type="button" aria-label="Close Threat Feed">×</button></div>
+        <p class="panel-intro">Security flaws attackers are <b>actively using right now</b>, from the US government's official list (CISA). If you use one of these products, update it.</p>
+        <div class="kpis">
+          <div><div class="k">IN THE CATALOG</div><div class="big" id="kevTotal">—</div></div>
+          <div><div class="k">ADDED LAST 30 DAYS</div><div class="big" id="kev30">—</div></div>
+          <div><div class="k">USED IN RANSOMWARE</div><div class="big" id="kevRansom">—</div></div>
+          <div><div class="k">LIST UPDATED</div><div class="mid" id="kevUpdated">—</div></div>
+        </div>
+        <div class="chart-head"><div class="k">NEW EXPLOITED FLAWS PER MONTH</div><button class="table-toggle" type="button" id="kevTableToggle">Show as table</button></div>
+        <div class="bar-chart" id="kevChart"></div>
+        <div id="kevTable" hidden></div>
+        <div class="chart-head"><div class="k">LATEST ADDITIONS</div><input class="search-sm" id="kevSearch" type="text" placeholder="Search a product, e.g. Chrome" aria-label="Search vulnerabilities"></div>
+        <div class="kev-grid" id="kevList"></div>
+      </div>
+
+      <div class="panel" id="tool-speed" data-panel="speed" hidden>
+        <div class="panel-head"><h3>Speed Test</h3><button class="close" type="button" aria-label="Close Speed Test">×</button></div>
+        <div class="split">
+          <div>
+            <p class="panel-intro">A quick check runs every 2 minutes while this page is open (it pauses when you switch tabs). For the most accurate result, run a full test.</p>
+            <button class="btn" type="button" id="speedBtn">Run full test</button>
+            <p class="note" id="speedPhase">Ready.</p>
+            <p class="note">Ping is how fast your connection responds. Under 50 ms is great for video calls and gaming. Jitter is how much it jumps around.</p>
+          </div>
+          <div>
+            <div class="k">LAST 30 TESTS</div>
+            <div class="spark big-spark" id="speedHistory"></div>
+            <div class="note" id="speedVerdict"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SAFETY ============ -->
+    <section class="safe">
+      <div class="safe-head"><h2>Your safety, <em>built in.</em></h2><span>How Pretty Sus looks after you while you use it.</span></div>
+      <div class="safe-grid">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/></svg><b>No account needed</b><span>Nothing to sign up for, so there's no password of yours here to steal.</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>Passwords stay with you</b><span>Password checks happen on your device. Your password is never sent anywhere.</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg><b>Files never uploaded</b><span>We only check a file's fingerprint. The file itself never leaves your device.</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><b>Your history is yours</b><span>Past checks are saved on your own device only. <button type="button" class="linkish" id="clearHistory">Clear them</button> anytime.</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><b>Locked-down connection</b><span>Everything runs over an encrypted, padlocked connection, with the same protections we check for.</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Guarded against abuse</b><span>Fair-use limits and monitoring keep the service fast and safe for everyone.</span></div>
+      </div>
+      <div class="history-wrap">
+        <div class="k">YOUR RECENT CHECKS · SAVED ON THIS DEVICE ONLY</div>
+        <ul class="history" id="historyList"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="foot" id="credit">
+    <span class="badge" style="--s:.46" aria-hidden="true"><span>
+      <span class="wing"><i></i>FOR EVERYONE<i></i></span>
+      <span class="script">Rakesh<span class="name2">Kommanagunta</span></span>
+      <span class="word">PRETTY SUS</span><span class="orn">❦</span>
+    </span></span>
+    <div>
+      <p class="sig">Handcrafted by <em>Rakesh Kommanagunta</em>.<br>Built by one person who wants you safe online.</p>
+      <p class="meta">FREE FOREVER · NO SIGN-UP · NO ADS</p>
+      <p class="fine">Results are a helpful guide, not a guarantee. Only check links and files you're allowed to.</p>
+    </div>
+  </footer>
+
+  <div class="tooltip" id="tooltip" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

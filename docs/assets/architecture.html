@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Pretty Sus architecture</title>
+<style>
+  body { margin: 0; background: #ffffff; font-family: -apple-system, "Inter", "Segoe UI", sans-serif; }
+  svg { display: block; }
+  .t { font-size: 15px; font-weight: 700; fill: #1b1f3a; }
+  .s { font-size: 12px; fill: #4a4f6a; }
+  .h { font-size: 13px; font-weight: 700; letter-spacing: .08em; fill: #6b6f86; }
+  .n { font-size: 11.5px; fill: #2c3f9e; font-weight: 600; }
+</style></head>
+<body>
+<svg width="1400" height="760" viewBox="0 0 1400 760" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2c3f9e"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a8fa8"/></marker>
+  </defs>
+  <rect width="1400" height="760" fill="#ffffff"/>
+  <!-- zones -->
+  <rect x="20" y="60" width="330" height="660" rx="18" fill="#f6f1e6" stroke="#ddd3bf"/>
+  <text x="40" y="92" class="h">VISITOR'S DEVICE</text>
+  <rect x="380" y="60" width="560" height="660" rx="18" fill="#eef1fb" stroke="#c9d1ef"/>
+  <text x="400" y="92" class="h">AMAZON WEB SERVICES</text>
+  <rect x="970" y="60" width="410" height="660" rx="18" fill="#f3f6f1" stroke="#cfdccb"/>
+  <text x="990" y="92" class="h">THIRD-PARTY DATA SOURCES</text>
+  <text x="700" y="36" text-anchor="middle" style="font-size:20px;font-weight:700;fill:#1b1f3a">Pretty Sus — system architecture</text>
+
+  <!-- browser -->
+  <rect x="45" y="120" width="280" height="250" rx="14" fill="#fff" stroke="#1b1f3a" stroke-width="1.5"/>
+  <text x="65" y="150" class="t">Web browser</text>
+  <text x="65" y="172" class="s">Single-page app (HTML, CSS, JavaScript)</text>
+  <text x="65" y="196" class="s">• Link scan orchestration &amp; scoring</text>
+  <text x="65" y="216" class="s">• Address red-flag analysis (local)</text>
+  <text x="65" y="236" class="s">• Password strength + SHA-1 k-anonymity</text>
+  <text x="65" y="256" class="s">• File SHA-256 fingerprint (local)</text>
+  <text x="65" y="276" class="s">• Speed test, charts, threat feed</text>
+  <text x="65" y="296" class="s">• History in localStorage (device only)</text>
+  <text x="65" y="330" class="n">Strict CSP · no cookies · no accounts</text>
+
+  <rect x="45" y="430" width="280" height="110" rx="14" fill="#fff" stroke="#b9653a" stroke-width="1.5"/>
+  <text x="65" y="460" class="t">Cloudflare DNS</text>
+  <text x="65" y="482" class="s">prettysus.com · www (CNAME, DNS-only)</text>
+  <text x="65" y="502" class="s">ACM validation records</text>
+
+  <!-- AWS -->
+  <rect x="410" y="120" width="240" height="140" rx="14" fill="#fff" stroke="#2c3f9e" stroke-width="1.5"/>
+  <text x="430" y="150" class="t">Amazon CloudFront</text>
+  <text x="430" y="172" class="s">HTTPS (ACM cert, TLS 1.2+)</text>
+  <text x="430" y="192" class="s">HTTP/2 + HTTP/3, compression</text>
+  <text x="430" y="212" class="s">Security headers policy (A+)</text>
+  <text x="430" y="232" class="s">HTTP → HTTPS redirect</text>
+
+  <rect x="680" y="120" width="230" height="140" rx="14" fill="#fff" stroke="#2c3f9e" stroke-width="1.5"/>
+  <text x="700" y="150" class="t">Amazon S3</text>
+  <text x="700" y="172" class="s">Private bucket (no public access)</text>
+  <text x="700" y="192" class="s">Origin Access Control only</text>
+  <text x="700" y="212" class="s">SSE encryption · versioning</text>
+
+  <rect x="410" y="330" width="240" height="140" rx="14" fill="#fff" stroke="#2c3f9e" stroke-width="1.5"/>
+  <text x="430" y="360" class="t">API Gateway (HTTP API)</text>
+  <text x="430" y="382" class="s">CORS locked to site origins</text>
+  <text x="430" y="402" class="s">Throttling 10 req/s, burst 30</text>
+  <text x="430" y="422" class="s">Single route → Lambda</text>
+
+  <rect x="680" y="330" width="230" height="200" rx="14" fill="#fff" stroke="#2c3f9e" stroke-width="1.5"/>
+  <text x="700" y="360" class="t">AWS Lambda (Python)</text>
+  <text x="700" y="382" class="s">Actions: status · headers · cert</text>
+  <text x="700" y="402" class="s">reputation · ip · hash · ping</text>
+  <text x="700" y="426" class="s">SSRF guard: public-IP only,</text>
+  <text x="700" y="446" class="s">DNS pinning, per-hop redirect</text>
+  <text x="700" y="466" class="s">checks, port allow-list</text>
+  <text x="700" y="490" class="s">Rate limit · cache · generic errors</text>
+  <text x="700" y="512" class="n">Keys in env vars, never in browser</text>
+
+  <rect x="410" y="560" width="500" height="130" rx="14" fill="#fff" stroke="#8a8fa8" stroke-dasharray="5 4"/>
+  <text x="430" y="590" class="t">Operations</text>
+  <text x="430" y="612" class="s">AWS Budgets: email alerts at 50% / 100% of $5 per month</text>
+  <text x="430" y="632" class="s">Lambda version 1 kept for instant rollback</text>
+  <text x="430" y="652" class="s">Deploy: AWS CLI upload to S3 + CloudFront invalidation</text>
+  <text x="430" y="672" class="s">Source control: GitHub</text>
+
+  <!-- third parties -->
+  <rect x="995" y="120" width="360" height="300" rx="14" fill="#fff" stroke="#3f7a4f" stroke-width="1.5"/>
+  <text x="1015" y="150" class="t">Called from the browser (no keys)</text>
+  <text x="1015" y="178" class="s">rdap.org — domain age, owner, registrar</text>
+  <text x="1015" y="200" class="s">Google Public DNS — SPF, DKIM, DMARC, MX, A</text>
+  <text x="1015" y="222" class="s">ipwho.is — IP location &amp; provider</text>
+  <text x="1015" y="244" class="s">Have I Been Pwned — leaked passwords</text>
+  <text x="1015" y="266" class="s">    (only first 5 hash chars sent)</text>
+  <text x="1015" y="288" class="s">CISA KEV (via GitHub) — exploited CVEs</text>
+  <text x="1015" y="310" class="s">Cloudflare speed endpoints — speed test</text>
+  <text x="1015" y="332" class="s">Google Fonts — typography</text>
+
+  <rect x="995" y="450" width="360" height="160" rx="14" fill="#fff" stroke="#3f7a4f" stroke-width="1.5"/>
+  <text x="1015" y="480" class="t">Called from Lambda (server-side)</text>
+  <text x="1015" y="506" class="s">Target websites — status, headers, TLS cert</text>
+  <text x="1015" y="528" class="s">VirusTotal — URL &amp; file reputation*</text>
+  <text x="1015" y="550" class="s">Google Safe Browsing — phishing/malware*</text>
+  <text x="1015" y="572" class="s">AbuseIPDB — IP abuse reports*</text>
+  <text x="1015" y="596" class="s" style="font-size:11px">* activated once a free API key is configured</text>
+
+  <!-- arrows -->
+  <path d="M325 180 L405 180" stroke="#2c3f9e" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <text x="333" y="172" class="n">1 page</text>
+  <path d="M650 190 L675 190" stroke="#2c3f9e" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <path d="M325 330 Q370 370 405 390" stroke="#2c3f9e" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <text x="333" y="322" class="n">2 checks</text>
+  <path d="M650 400 L675 400" stroke="#2c3f9e" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <path d="M910 450 Q950 480 990 510" stroke="#2c3f9e" stroke-width="2" fill="none" marker-end="url(#a)"/>
+  <path d="M325 260 Q660 300 990 260" stroke="#8a8fa8" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#g)"/>
+  <text x="610" y="294" class="s" style="fill:#6b6f86">3 public data (direct, CORS)</text>
+  <path d="M185 430 L185 375" stroke="#b9653a" stroke-width="2" fill="none" marker-end="url(#g)"/>
+  <text x="195" y="410" class="s" style="fill:#b9653a">DNS lookup</text>
+</svg>
+</body></html>
